@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Google Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f3f5;
+            padding: 20px;
+        }
+        .quiz-box {
+            background: #fff;
+            padding: 20px;
+            max-width: 650px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.15);
+        }
+        h2 { text-align: center; }
+        button {
+            margin-top: 20px;
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            border: none;
+            background: #4285F4;
+            color: #fff;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-box">
+    <h2>Google Quiz</h2>
+
+    <form id="quizForm">
+
+        <p><b>1. In which year was Google founded?</b></p>
+        <label><input type="radio" name="q1" value="a"> 1995</label><br>
+        <label><input type="radio" name="q1" value="b"> 1998</label><br>
+        <label><input type="radio" name="q1" value="c"> 2001</label><br>
+
+        <p><b>2. What is the name of Google's popular web browser?</b></p>
+        <label><input type="radio" name="q2" value="a"> Chrome</label><br>
+        <label><input type="radio" name="q2" value="b"> Edge</label><br>
+        <label><input type="radio" name="q2" value="c"> Firefox</label><br>
+
+        <button type="button" onclick="checkAnswers()">Check Answers</button>
+
+        <div id="result"></div>
+    </form>
+</div>
+
+<script>
+function checkAnswers() {
+    const answers = {
+        q1: "b", // Google founded in 1998
+        q2: "a"  // Google's browser is Chrome
+    };
+
+    let score = 0;
+    const form = document.forms['quizForm'];
+
+    for (let q in answers) {
+        if (form[q].value === answers[q]) {
+            score++;
+        }
+    }
+
+    document.getElementById("result").innerText =
+        "You scored " + score + " / 2 correct!";
+}
+</script>
+
+</body>
+</html>
